@@ -1,0 +1,3 @@
+# Keep this directory in Git while ignoring all user-defined custom adapter files inside it.
+*
+!.gitignore

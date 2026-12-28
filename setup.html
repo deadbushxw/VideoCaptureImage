@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>VideoCaptureImage - 保存目录设置</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      padding: 22px;
+      line-height: 1.5;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+
+    .header img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+    }
+
+    h1 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .desc {
+      font-size: 13px;
+      color: #334155;
+      background: #f1f5f9;
+      border-radius: 9px;
+      padding: 11px 13px;
+      margin-bottom: 16px;
+    }
+
+    .desc code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      background: #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .status {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .status.show {
+      display: block;
+    }
+
+    .status.ok {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .status.err {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    .status.info {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 9px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: filter 0.15s, background 0.15s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-warn {
+      background: #f59e0b;
+      color: #fff;
+    }
+
+    .btn-warn:hover {
+      background: #d97706;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+      padding: 9px 14px;
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <img src="icon/icon48.png" alt="Logo">
+      <div>
+        <h1>全局截图保存目录</h1>
+        <div class="subtitle">所有网站共用此目录，支持自动按站点分子文件夹</div>
+      </div>
+    </div>
+
+    <div class="desc">
+      选择一个总目录（例如 <code>E:\VideoScreenshots</code>）后，插件会自动将各网站截图分类保存，如
+      <code>\bilibili</code>、<code>\youtube</code>、<code>\twitch</code>。
+    </div>
+
+    <div id="statusBox" class="status"></div>
+
+    <div class="actions">
+      <button id="reauthBtn" class="btn-warn hidden" type="button">🔓 恢复已选目录的写入授权</button>
+      <button id="pickBtn" class="btn-primary" type="button">📁 选择截图保存总目录</button>
+      <button id="clearBtn" class="btn-secondary hidden" type="button">清除已保存的目录记录</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/setup.js"></script>
+</body>
+</html>

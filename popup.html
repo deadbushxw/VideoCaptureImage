@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>VideoCaptureImage</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 368px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      padding: 14px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .shortcut-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 3px 9px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .shortcut-pill:hover {
+      background: #dbeafe;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      transition: transform 0.1s, filter 0.15s;
+      margin-bottom: 12px;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 9px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .seg-btn.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .dir-box {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+    }
+
+    .dir-box.warn {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+    }
+
+    .dir-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+
+    .dot.green { background: var(--success); }
+    .dot.amber { background: var(--warning); }
+    .dot.gray { background: #94a3b8; }
+
+    .dir-preview {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      word-break: break-all;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .btn-warn {
+      flex: 1.4;
+      border: none;
+      background: #f59e0b;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .btn-warn:hover {
+      background: #d97706;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .input-row label {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .text-input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 9px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--primary);
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+    }
+
+    .row + .row {
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .row-label {
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .row-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    select.select-input {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 12px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    /* Toggle switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 36px;
+      height: 20px;
+      flex: 0 0 auto;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.18s;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch input:checked + .slider {
+      background: var(--primary);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(16px);
+    }
+
+    .quality-row {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .quality-row.visible {
+      display: flex;
+    }
+
+    .quality-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quality-ctrl input[type="range"] {
+      width: 110px;
+      accent-color: var(--primary);
+    }
+
+    .last-capture {
+      display: none;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 9px 11px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .last-capture.visible {
+      display: block;
+    }
+
+    .last-top {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .last-file {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11px;
+      word-break: break-all;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <img src="icon/icon48.png" alt="Logo">
+      <div>
+        <div class="brand-title">VideoCaptureImage</div>
+        <div class="brand-sub">任意网页视频无损帧截图</div>
+      </div>
+    </div>
+    <button id="shortcutBtn" class="shortcut-pill" title="点击前往 Chrome 快捷键设置">Alt+C</button>
+  </div>
+
+  <button id="captureNowBtn" class="btn-primary">
+    <span>📸</span>
+    <span>立即截取当前视频帧</span>
+  </button>
+
+  <div class="card">
+    <div class="card-title">保存位置</div>
+    <div class="segmented">
+      <button id="modeFsaBtn" class="seg-btn" type="button">自定义目录 (任意盘)</button>
+      <button id="modeDlBtn" class="seg-btn" type="button">下载子目录 (免授权)</button>
+    </div>
+
+    <div id="fsaPanel">
+      <div id="dirBox" class="dir-box">
+        <div class="dir-status">
+          <span id="dirDot" class="dot gray"></span>
+          <span id="dirStatusText">检查目录状态中...</span>
+        </div>
+        <div id="fsaPreview" class="dir-preview"></div>
+      </div>
+      <div class="btn-row">
+        <button id="reauthBtn" class="btn-warn hidden" type="button">🔓 恢复目录授权</button>
+        <button id="pickDirBtn" class="btn-secondary" type="button">📁 选择 / 更换目录</button>
+      </div>
+    </div>
+
+    <div id="dlPanel" class="hidden">
+      <div class="input-row">
+        <label for="dlSubdirInput">根文件夹名</label>
+        <input id="dlSubdirInput" class="text-input" type="text" placeholder="VideoScreenshots">
+      </div>
+      <div id="dlPreview" class="dir-preview" style="margin-bottom: 6px;"></div>
+    </div>
+
+    <div class="row">
+      <div>
+        <div class="row-label">按网站自动分子目录</div>
+        <div class="row-hint">自动归档至 \bilibili、\youtube、\twitch 等</div>
+      </div>
+      <label class="switch">
+        <input id="autoSiteSubdirChk" type="checkbox">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">截图与输出设置</div>
+
+    <div class="row">
+      <div>
+        <div class="row-label">输出图片格式</div>
+        <div class="row-hint">剪贴板始终使用无损 PNG 兼容粘贴</div>
+      </div>
+      <select id="formatSelect" class="select-input">
+        <option value="png">PNG (无损)</option>
+        <option value="webp">WebP (体积小)</option>
+        <option value="jpeg">JPEG</option>
+      </select>
+    </div>
+
+    <div id="qualityRow" class="quality-row">
+      <div class="row-label">压缩质量</div>
+      <div class="quality-ctrl">
+        <input id="qualityRange" type="range" min="0.6" max="1" step="0.02" value="0.92">
+        <span id="qualityVal" style="width: 34px; text-align: right; font-weight: 600;">92%</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-label">自动复制到剪贴板</div>
+      <label class="switch">
+        <input id="clipboardChk" type="checkbox">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="row">
+      <div>
+        <div class="row-label">通用网站文件名含页面标题</div>
+        <div class="row-hint">B站/YouTube/Twitch 等已适配站点自动用专属命名</div>
+      </div>
+      <label class="switch">
+        <input id="genericTitleChk" type="checkbox">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="row">
+      <div class="row-label">右下角显示截图提示</div>
+      <label class="switch">
+        <input id="toastChk" type="checkbox">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div id="lastCaptureBox" class="last-capture">
+    <div class="last-top">
+      <span id="lastTitle">最近截图</span>
+      <span id="lastMeta"></span>
+    </div>
+    <div id="lastFile" class="last-file"></div>
+  </div>
+
+  <script type="module" src="js/popup.js"></script>
+</body>
+</html>

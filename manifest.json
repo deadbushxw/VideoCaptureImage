@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "VideoCaptureImage",
+  "version": "2.0.0",
+  "description": "一键截取任意网页正在播放的视频/直播原始帧，自动写入剪贴板，支持自定义保存目录与按站点自动分子目录",
+  "icons": {
+    "16": "icon/icon16.png",
+    "48": "icon/icon48.png",
+    "128": "icon/icon128.png"
+  },
+  "action": {
+    "default_title": "VideoCaptureImage - 截取视频帧与设置",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon/icon16.png",
+      "48": "icon/icon48.png",
+      "128": "icon/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "js/service_worker.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "downloads",
+    "storage",
+    "offscreen",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "commands": {
+    "capture-video-frame": {
+      "suggested_key": {
+        "default": "Alt+C",
+        "mac": "Alt+C"
+      },
+      "description": "截取当前网页正在播放的视频/直播当前帧"
+    }
+  }
+}
